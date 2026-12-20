@@ -1,5 +1,5 @@
 // Lojas mais perto: funciona sem internet depois da primeira abertura.
-const APP='lmp-app-v1', TILES='lmp-tiles-v1', MAXT=2500;
+const APP='lmp-app-v2', TILES='lmp-tiles-v1', MAXT=2500;
 const CORE=['./','index.html','leaflet.js','leaflet.css','manifest.webmanifest','apple-touch-icon.png','icon-192.png','icon-512.png','images/layers.png','images/layers-2x.png','images/marker-icon.png','images/marker-shadow.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(APP).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==APP&&k!==TILES).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
