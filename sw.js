@@ -1,6 +1,6 @@
 // Loja Inteligente: funciona sem internet depois da primeira abertura.
-const APP='lmp-app-v5', TILES='lmp-tiles-v1', MAXT=2500;
-const CORE=['./','index.html','leaflet.js','leaflet.css','manifest.webmanifest','apple-touch-icon.png','icon-192.png','icon-512.png','images/layers.png','images/layers-2x.png','images/marker-icon.png','images/marker-shadow.png'];
+const APP='lmp-app-v6', TILES='lmp-tiles-v1', MAXT=2500;
+const CORE=['./','index.html','leaflet.js','leaflet.css','jspdf.umd.min.js','manifest.webmanifest','apple-touch-icon.png','icon-192.png','icon-512.png','images/layers.png','images/layers-2x.png','images/marker-icon.png','images/marker-shadow.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(APP).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==APP&&k!==TILES).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 async function trim(){const c=await caches.open(TILES);const ks=await c.keys();if(ks.length>MAXT)for(const k of ks.slice(0,ks.length-MAXT))await c.delete(k)}
